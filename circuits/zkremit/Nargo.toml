@@ -1,0 +1,7 @@
+[package]
+name = "zkremit"
+type = "bin"
+authors = ["zkRemit Protocol"]
+compiler_version = ">=1.0.0"
+
+[dependencies]

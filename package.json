@@ -1,0 +1,19 @@
+{
+  "name": "zkremit-root",
+  "version": "1.0.0",
+  "description": "zkRemit Root Task Runner",
+  "scripts": {
+    "start": "bash ./scripts/start_stellar.sh",
+    "stop": "bash ./scripts/stop_stellar.sh",
+    "fund": "bash ./scripts/fund_account.sh",
+    "build-circuits": "bash ./circuits/scripts/build_all.sh",
+    "build-contract": "stellar contract build",
+    "deploy": "bash ./scripts/deploy.sh",
+    "verify": "bash ./scripts/verify.sh",
+    "e2e": "bash ./scripts/run_localnet_e2e.sh",
+    "build-zkremit-circuit": "bash ./circuits/scripts/build_all.sh zkremit",
+    "build-zkremit-contract": "cargo build --release --target wasm32v1-none --package zkremit",
+    "frontend-dev": "cd frontend && npm run dev",
+    "frontend-build": "npm run build-zkremit-circuit && mkdir -p frontend/public/circuits && cp circuits/zkremit/target/zkremit.json frontend/public/circuits/ && cd frontend && npm run build"
+  }
+}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Identity Verification | zkRemit Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#002022",
+            "surface-tint": "#00dbe7",
+            "secondary-container": "#571bc1",
+            "on-surface-variant": "#b9cacb",
+            "on-tertiary-container": "#a04400",
+            "error-container": "#93000a",
+            "on-secondary-container": "#c4abff",
+            "inverse-on-surface": "#283044",
+            "tertiary-fixed": "#ffdbca",
+            "on-tertiary": "#552100",
+            "tertiary": "#fff6f3",
+            "outline": "#849495",
+            "inverse-surface": "#dae2fd",
+            "surface": "#0b1326",
+            "tertiary-fixed-dim": "#ffb690",
+            "surface-variant": "#2d3449",
+            "on-background": "#dae2fd",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed-dim": "#d0bcff",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#5516be",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#dae2fd",
+            "on-secondary": "#3c0091",
+            "tertiary-container": "#ffd2bc",
+            "background": "#0b1326",
+            "surface-container-low": "#131b2e",
+            "on-primary": "#00363a",
+            "primary-container": "#00f2ff",
+            "on-error": "#690005",
+            "primary-fixed-dim": "#00dbe7",
+            "on-tertiary-fixed": "#341100",
+            "primary": "#e1fdff",
+            "secondary-fixed": "#e9ddff",
+            "secondary": "#d0bcff",
+            "on-primary-container": "#006a71",
+            "surface-bright": "#31394d",
+            "surface-dim": "#0b1326",
+            "on-tertiary-fixed-variant": "#783200",
+            "inverse-primary": "#00696f",
+            "surface-container": "#171f33",
+            "surface-container-highest": "#2d3449",
+            "outline-variant": "#3a494b",
+            "surface-container-high": "#222a3d",
+            "primary-fixed": "#74f5ff",
+            "on-primary-fixed-variant": "#004f54",
+            "on-secondary-fixed": "#23005c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "md": "16px",
+            "lg": "24px",
+            "xl": "32px",
+            "2xl": "48px",
+            "margin-mobile": "16px",
+            "3xl": "64px",
+            "gutter": "24px",
+            "margin-desktop": "40px",
+            "sm": "8px",
+            "xs": "4px",
+            "base": "8px"
+          },
+          "fontFamily": {
+            "label-md": ["Sora"],
+            "label-sm": ["Sora"],
+            "body-md": ["Sora"],
+            "headline-lg": ["Sora"],
+            "display-lg": ["Sora"],
+            "headline-md": ["Sora"],
+            "headline-lg-mobile": ["Sora"],
+            "body-lg": ["Sora"]
+          },
+          "fontSize": {
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glassmorphism-glow {
+      background: rgba(19, 27, 46, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 219, 231, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    .bloom-cyan { box-shadow: 0 0 25px rgba(0, 219, 231, 0.2); }
+    .bloom-violet { box-shadow: 0 0 25px rgba(87, 27, 193, 0.3); }
+    .cyber-gradient { background: linear-gradient(135deg, #00dbe7 0%, #571bc1 100%); }
+    .sunset-gradient { background: linear-gradient(to right, #00dbe7, #d0bcff, #ffb690); }
+    .shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .merkle-node { transition: all 0.5s ease; }
+    .merkle-node:hover { filter: drop-shadow(0 0 8px #00dbe7); }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Shared Side Navigation Shell -->
+<aside class="flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-low/40 backdrop-blur-2xl dark:bg-surface-container-low/40 glassmorphism-glow border-r border-white/5 shadow-2xl docked left-0 h-screen w-64 border-r border-outline-variant/20 hidden md:flex">
+<div class="p-lg flex flex-col gap-xs">
+<div class="flex items-center gap-md mb-xl">
+<div class="w-10 h-10 rounded-lg cyber-gradient flex items-center justify-center bloom-cyan">
+<span class="material-symbols-outlined text-on-primary-fixed font-bold">shield</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-surface-tint">zkRemit</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant opacity-70">Privacy-First</span>
+</div>
+</div>
+<!-- Main Navigation Items -->
+<nav class="flex flex-col gap-sm">
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-3 px-6 font-label-md text-label-md flex items-center gap-md rounded-lg transition-all translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">send</span> Send
+        </a>
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-3 px-6 font-label-md text-label-md flex items-center gap-md rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">hub</span> Nodes
+        </a>
+<a class="bg-gradient-to-r from-primary-container/20 to-transparent border-l-4 border-surface-tint text-primary-fixed-dim py-3 px-6 font-label-md text-label-md flex items-center gap-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span> Verification
+        </a>
+</nav>
+<div class="mt-xl">
+<button class="w-full cyber-gradient text-on-primary-fixed font-label-md text-label-md py-md rounded-xl bloom-cyan active:scale-95 transition-all">
+          New Transaction
+        </button>
+</div>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto p-lg border-t border-outline-variant/10 flex flex-col gap-sm">
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-2 px-4 font-label-sm text-label-sm flex items-center gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+      </a>
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-2 px-4 font-label-sm text-label-sm flex items-center gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span> Support
+      </a>
+</div>
+</aside>
+<!-- Top AppBar for Mobile & Global Identity -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-20 max-w-[1440px] mx-auto bg-surface/60 backdrop-blur-xl dark:bg-surface/60 backdrop-blur-md bg-opacity-40 border-b border-outline-variant/30 shadow-[0_0_20px_rgba(0,219,231,0.15)] md:pl-72 sticky top-0 z-30">
+<div class="flex items-center">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Identity Verification</h1>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden lg:flex items-center gap-xl">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">History</a>
+<a class="text-primary border-b-2 border-primary-fixed-dim pb-1 font-label-md text-label-md" href="#">Security</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-sm rounded-full text-on-surface-variant hover:bg-white/5 transition-all">notifications</button>
+<div class="flex items-center gap-sm bg-surface-container-high px-md py-sm rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-surface-tint">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm">0x71...C42</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow md:ml-64 p-margin-mobile md:p-margin-desktop max-w-7xl mx-auto w-full">
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary-container/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary-container/10 blur-[100px] rounded-full"></div>
+</div>
+<!-- Layout Grid: Identity Management -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl">
+<!-- Identity Hash & Quick Status Card -->
+<section class="lg:col-span-8 flex flex-col gap-lg">
+<div class="glassmorphism-glow rounded-3xl p-xl relative overflow-hidden">
+<div class="shimmer absolute inset-0 pointer-events-none"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-xl relative z-10">
+<div class="flex-grow">
+<div class="flex items-center gap-sm mb-xs">
+<span class="text-label-sm font-label-sm text-surface-tint uppercase tracking-widest">Active Identity Hash</span>
+<span class="w-2 h-2 rounded-full bg-surface-tint bloom-cyan animate-pulse"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold mb-md text-primary break-all">
+                0x7f...8a2b5c...f92
+              </h2>
+<div class="flex flex-wrap gap-sm">
+<span class="bg-surface-container-highest/60 text-on-surface-variant px-md py-sm rounded-full text-label-sm font-label-sm border border-outline-variant/30">
+                  Algorithm: Poseidon2
+                </span>
+<span class="bg-primary-container/10 text-surface-tint px-md py-sm rounded-full text-label-sm font-label-sm border border-surface-tint/30">
+                  Status: Verified
+                </span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="cyber-gradient px-xl py-lg rounded-2xl text-on-primary-fixed font-label-md text-label-md bloom-violet flex items-center gap-md hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">refresh</span> Request Verification
+              </button>
+</div>
+</div>
+</div>
+<!-- Bento Grid for Detailed Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Merkle Path Status Card -->
+<div class="glassmorphism-glow rounded-3xl p-lg flex flex-col gap-md relative group overflow-hidden">
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-surface-tint/10 rounded-full blur-2xl group-hover:bg-surface-tint/20 transition-all"></div>
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-surface-tint text-3xl">account_tree</span>
+<span class="text-label-sm font-label-sm text-surface-tint">Synchronized</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md font-bold mb-sm">Merkle Path</h3>
+<p class="text-on-surface-variant text-body-md font-body-md opacity-80 leading-relaxed">
+                Your leaf inclusion proof is active at index <span class="text-primary font-bold">#4,291</span>. Validated on Stellar Mainnet.
+              </p>
+</div>
+<div class="mt-auto pt-md flex items-center gap-sm">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-tint/20"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-secondary-container/20"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-on-tertiary-fixed-variant/20"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Path Depth: 32</span>
+</div>
+</div>
+<!-- Network Inclusion Card -->
+<div class="glassmorphism-glow rounded-3xl p-lg flex flex-col gap-md relative group overflow-hidden">
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-secondary-container/10 rounded-full blur-2xl group-hover:bg-secondary-container/20 transition-all"></div>
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-3xl">language</span>
+<span class="text-label-sm font-label-sm text-secondary-fixed-dim">Global Reach</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md font-bold mb-sm">Protocol Inclusion</h3>
+<p class="text-on-surface-variant text-body-md font-body-md opacity-80 leading-relaxed">
+                Your identity is recognized across all 14 liquidity hubs within the zkRemit ecosystem.
+              </p>
+</div>
+<div class="mt-auto w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="h-full cyber-gradient w-[100%] bloom-cyan"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar: Privacy Guard & Noir Info -->
+<section class="lg:col-span-4 flex flex-col gap-lg">
+<!-- Privacy Guard Feature -->
+<div class="glassmorphism-glow rounded-3xl p-xl border border-surface-tint/20 bg-surface-tint/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg opacity-10 rotate-12">
+<span class="material-symbols-outlined text-7xl">security</span>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-xl bg-surface-tint/20 flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-surface-tint" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold mb-md">Privacy Guard</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed mb-xl">
+              Verification uses a <strong class="text-primary">Noir-powered ZK-circuit</strong> to generate a succinct proof of identity. Your PII never leaves your device.
+            </p>
+<ul class="flex flex-col gap-md">
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-surface-tint text-sm mt-1">check_circle</span>
+<span class="text-label-md font-label-md">On-chain Inclusion Proof</span>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-surface-tint text-sm mt-1">check_circle</span>
+<span class="text-label-md font-label-md">Zero-Knowledge Disclosure</span>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-surface-tint text-sm mt-1">check_circle</span>
+<span class="text-label-md font-label-md">Atomic Revocation Capability</span>
+</li>
+</ul>
+<div class="mt-xl pt-lg border-t border-outline-variant/20">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant">Circuit Version:</span>
+<span class="text-primary font-mono">v2.0.4-noir</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Card -->
+<div class="glassmorphism-glow rounded-3xl p-lg">
+<div class="flex items-center gap-md mb-md">
+<div class="p-sm bg-secondary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary-fixed-dim">query_stats</span>
+</div>
+<span class="font-label-md text-label-md">Identity Health</span>
+</div>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant text-label-sm">Trust Score</span>
+<span class="text-primary font-bold">99.8%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant text-label-sm">Tree Updates</span>
+<span class="text-on-surface-variant">Daily</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant text-label-sm">Last Proof Gen</span>
+<span class="text-on-surface-variant">2h ago</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Tree Visualization Mockup Section -->
+<section class="mt-3xl">
+<div class="flex items-center justify-between mb-xl">
+<h3 class="font-headline-md text-headline-md font-bold">Merkle Tree Topology</h3>
+<button class="text-surface-tint font-label-md text-label-md flex items-center gap-sm hover:underline">
+          View Raw Proof <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<div class="glassmorphism-glow rounded-[2rem] p-xl min-h-[400px] flex items-center justify-center relative overflow-hidden">
+<!-- Abstract tree visualization using divs -->
+<div class="relative w-full h-full flex flex-col items-center gap-16">
+<!-- Root -->
+<div class="w-16 h-16 rounded-2xl cyber-gradient bloom-cyan flex items-center justify-center z-10 merkle-node border-2 border-white/20">
+<span class="material-symbols-outlined text-on-primary-fixed">diamond</span>
+</div>
+<!-- Layer 1 -->
+<div class="flex gap-32 md:gap-64 relative">
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 w-full h-16 border-t border-l border-r border-dashed border-outline-variant/40 rounded-t-3xl"></div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest border border-outline-variant/30 flex items-center justify-center merkle-node"></div>
+<div class="w-12 h-12 rounded-xl bg-surface-tint/20 border border-surface-tint/50 flex items-center justify-center merkle-node bloom-cyan">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+</div>
+</div>
+<!-- Layer 2 (Leafs subset) -->
+<div class="flex gap-8 md:gap-16 flex-wrap justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/20 merkle-node opacity-40"></div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/20 merkle-node opacity-60"></div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/20 merkle-node opacity-80"></div>
+<div class="w-8 h-8 rounded-lg cyber-gradient bloom-cyan merkle-node scale-110 z-10 ring-4 ring-primary/20"></div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/20 merkle-node opacity-80"></div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/20 merkle-node opacity-60"></div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline-variant/20 merkle-node opacity-40"></div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant max-w-md text-center opacity-60">
+            Real-time visualization of your identity leaf in the global protocol tree. The highlighted path represents the cryptographic witness used for verification.
+          </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Shared Footer Shell -->
+<footer class="w-full flex justify-between items-center mt-auto bg-surface-container-lowest dark:bg-surface-container-lowest full-width py-lg px-margin-desktop border-t border-outline-variant/10 md:pl-72">
+<div class="flex flex-col md:flex-row md:items-center gap-md">
+<span class="text-label-md font-bold text-surface-tint">zkRemit</span>
+<p class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm opacity-60">
+        © 2024 zkRemit Protocol. Built on Stellar.
+      </p>
+</div>
+<div class="hidden sm:flex items-center gap-xl">
+<a class="text-on-surface-variant hover:text-surface-tint font-label-sm text-label-sm transition-opacity opacity-80 hover:opacity-100 hover:underline" href="#">Compliance</a>
+<a class="text-on-surface-variant hover:text-surface-tint font-label-sm text-label-sm transition-opacity opacity-80 hover:opacity-100 hover:underline" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-surface-tint font-label-sm text-label-sm transition-opacity opacity-80 hover:opacity-100 hover:underline" href="#">Protocol Status</a>
+</div>
+</footer>
+<!-- Micro-interactions & Interactivity script -->
+<script>
+    // Simple pulse effect for the verified badge or identity health
+    document.querySelectorAll('.merkle-node').forEach(node => {
+      node.addEventListener('mouseenter', () => {
+        node.style.transform = 'scale(1.2) translateY(-4px)';
+      });
+      node.addEventListener('mouseleave', () => {
+        node.style.transform = 'scale(1) translateY(0)';
+      });
+    });
+
+    // Simulated refresh interaction
+    const refreshBtn = document.querySelector('button[class*="cyber-gradient"]');
+    if(refreshBtn) {
+      refreshBtn.addEventListener('click', function() {
+        const icon = this.querySelector('.material-symbols-outlined');
+        icon.classList.add('animate-spin');
+        setTimeout(() => {
+          icon.classList.remove('animate-spin');
+        }, 1500);
+      });
+    }
+  </script>
+</body></html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>zkRemit | Network &amp; Security</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#002022",
+                        "surface-tint": "#00dbe7",
+                        "secondary-container": "#571bc1",
+                        "on-surface-variant": "#b9cacb",
+                        "on-tertiary-container": "#a04400",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#c4abff",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-tertiary": "#552100",
+                        "tertiary": "#fff6f3",
+                        "outline": "#849495",
+                        "inverse-surface": "#dae2fd",
+                        "surface": "#0b1326",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "surface-variant": "#2d3449",
+                        "on-background": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#dae2fd",
+                        "on-secondary": "#3c0091",
+                        "tertiary-container": "#ffd2bc",
+                        "background": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "on-primary": "#00363a",
+                        "primary-container": "#00f2ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-tertiary-fixed": "#341100",
+                        "primary": "#e1fdff",
+                        "secondary-fixed": "#e9ddff",
+                        "secondary": "#d0bcff",
+                        "on-primary-container": "#006a71",
+                        "surface-bright": "#31394d",
+                        "surface-dim": "#0b1326",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "inverse-primary": "#00696f",
+                        "surface-container": "#171f33",
+                        "surface-container-highest": "#2d3449",
+                        "outline-variant": "#3a494b",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed": "#74f5ff",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-secondary-fixed": "#23005c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "3xl": "64px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Sora', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(19, 27, 46, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 219, 231, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 219, 231, 0.3);
+            box-shadow: 0 0 20px rgba(0, 219, 231, 0.1);
+        }
+
+        .cyber-gradient-text {
+            background: linear-gradient(135deg, #00dbe7 0%, #d0bcff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sunset-bloom {
+            filter: drop-shadow(0 0 8px rgba(255, 182, 144, 0.4));
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 219, 231, 0.2);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(0, 219, 231, 0.2), transparent);
+            animation: scanline 8s linear infinite;
+        }
+
+        .pulse-soft {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="dark selection:bg-primary-container selection:text-on-primary-container">
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 z-[-1] pointer-events-none">
+
+<div class="absolute inset-0 bg-gradient-to-tr from-surface via-transparent to-secondary-container/10"></div>
+</div>
+<!-- Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-margin-desktop h-20 bg-surface/60 backdrop-blur-xl border-b border-white/10 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint font-bold text-[32px]">security</span>
+<h1 class="text-headline-md font-display-lg bg-gradient-to-r from-surface-tint to-secondary-container bg-clip-text text-transparent">zkRemit</h1>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="font-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Dashboard</a>
+<a class="font-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">History</a>
+<a class="font-label-md text-primary border-b-2 border-primary-fixed-dim pb-1" href="#">Security</a>
+<a class="font-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Network</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all">notifications</button>
+<button class="bg-gradient-to-r from-surface-tint to-secondary-container text-on-primary-fixed font-label-md px-lg py-sm rounded-xl hover:opacity-90 transition-all scale-95 active:opacity-80">
+                Connect Wallet
+            </button>
+</div>
+</header>
+<!-- Side Navigation (Web Only) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-20 h-[calc(100vh-80px)] w-64 bg-surface-container-low/40 backdrop-blur-2xl border-r border-outline-variant/20 z-40">
+<div class="p-lg space-y-md">
+<div class="flex items-center gap-md p-md rounded-xl bg-gradient-to-r from-primary-container/20 to-transparent border-l-4 border-surface-tint">
+<span class="material-symbols-outlined text-surface-tint">verified_user</span>
+<span class="font-label-md text-primary-fixed-dim">Verification</span>
+</div>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-md">Nodes</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">send</span>
+<span class="font-label-md">Send</span>
+</a>
+</div>
+<div class="mt-auto p-lg border-t border-outline-variant/10 space-y-sm">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-surface-tint transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-surface-tint transition-all" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-24 pb-20 px-4 md:px-margin-desktop lg:ml-64 max-w-[1440px] mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="mb-3xl flex flex-col md:flex-row justify-between items-start md:items-end gap-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg cyber-gradient-text mb-xs">Network &amp; Security</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">Real-time monitoring of the zkRemit privacy layer and the underlying Stellar Horizon node infrastructure.</p>
+</div>
+<div class="glass-card px-lg py-md rounded-xl flex items-center gap-md border-surface-tint/30">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-surface-tint opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-surface-tint"></span>
+</div>
+<div>
+<p class="font-label-sm text-surface-tint uppercase tracking-widest">Protocol Status</p>
+<p class="font-label-md text-on-surface">Operational</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Technical Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-3xl">
+<!-- Metric 1 -->
+<div class="glass-card p-lg rounded-2xl relative overflow-hidden group">
+<div class="scanline"></div>
+<p class="font-label-sm text-on-surface-variant mb-md uppercase">Average Proof Time</p>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-headline-lg text-primary">1.24</span>
+<span class="font-label-md text-surface-tint">sec</span>
+</div>
+<div class="mt-lg h-12 w-full flex items-end gap-1">
+<div class="bg-surface-tint/40 h-1/2 w-full rounded-sm"></div>
+<div class="bg-surface-tint/40 h-2/3 w-full rounded-sm"></div>
+<div class="bg-surface-tint/60 h-3/4 w-full rounded-sm"></div>
+<div class="bg-surface-tint/40 h-1/2 w-full rounded-sm"></div>
+<div class="bg-surface-tint/80 h-full w-full rounded-sm"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="glass-card p-lg rounded-2xl relative overflow-hidden">
+<p class="font-label-sm text-on-surface-variant mb-md uppercase">Proof System</p>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-3xl">token</span>
+<span class="font-headline-md text-on-surface">UltraHonk</span>
+</div>
+<div class="mt-lg flex items-center gap-sm">
+<span class="px-sm py-xs bg-secondary-container/20 text-secondary text-[10px] rounded border border-secondary/30 uppercase font-bold">Optimized</span>
+<span class="px-sm py-xs bg-surface-tint/10 text-surface-tint text-[10px] rounded border border-surface-tint/30 uppercase font-bold">Noir</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="glass-card p-lg rounded-2xl relative overflow-hidden">
+<p class="font-label-sm text-on-surface-variant mb-md uppercase">Circuit Version</p>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-3xl">architecture</span>
+<span class="font-headline-md text-on-surface">1.0.0-beta.9</span>
+</div>
+<p class="mt-lg font-label-sm text-on-surface-variant">Last update: 2h ago</p>
+</div>
+<!-- Metric 4 -->
+<div class="glass-card p-lg rounded-2xl relative overflow-hidden bg-gradient-to-br from-surface-container-low to-secondary-container/10">
+<p class="font-label-sm text-on-surface-variant mb-md uppercase">Contract Security</p>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1">verified</span>
+<span class="font-headline-md text-on-surface">Audited</span>
+</div>
+<button class="mt-lg text-primary text-label-sm flex items-center gap-xs hover:underline">
+                    View Report <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Middle Section: Contract & Nodes -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg mb-3xl">
+<!-- Verifier Contract Card -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<div class="glass-card p-xl rounded-2xl h-full flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-on-surface">Noir Verifier</h3>
+<span class="px-md py-xs bg-surface-tint/10 text-surface-tint font-label-sm rounded-full border border-surface-tint/20">Stellar Testnet</span>
+</div>
+<div class="p-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 mb-lg">
+<p class="font-label-sm text-on-surface-variant mb-xs">Contract ID</p>
+<code class="text-sm font-mono text-primary break-all">CDN7...Z4X2-V9W1-K8J2-M5Q9</code>
+<div class="flex justify-end mt-sm">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-surface-tint transition-all">content_copy</button>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between font-label-sm">
+<span class="text-on-surface-variant">Type</span>
+<span class="text-on-surface">Soroban WASM</span>
+</div>
+<div class="flex justify-between font-label-sm">
+<span class="text-on-surface-variant">Deployment</span>
+<span class="text-on-surface">Main Gateway V2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Nodes Bento Card -->
+<div class="lg:col-span-8">
+<div class="glass-card rounded-2xl overflow-hidden h-full">
+<div class="p-xl border-b border-outline-variant/20 flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-on-surface">Active ZK-Nodes</h3>
+<p class="font-label-sm text-on-surface-variant">Stellar Horizon Multi-Cluster Synchronization</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm rounded-lg bg-surface-variant text-on-surface font-label-sm hover:bg-surface-bright transition-all">Refresh</button>
+<button class="px-md py-sm rounded-lg bg-surface-tint text-on-primary-fixed font-label-sm glow-cyan transition-all">Manage</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high/30">
+<tr>
+<th class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Cluster Identity</th>
+<th class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Latency</th>
+<th class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Uptime</th>
+<th class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Load</th>
+<th class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white/5 transition-all group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-on-primary font-bold">H1</div>
+<div>
+<p class="font-label-md text-on-surface">Horizon-Alpha-01</p>
+<p class="text-[10px] text-on-surface-variant uppercase">AWS US-East-1</p>
+</div>
+</div>
+</td>
+<td class="px-xl py-lg">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-label-md text-on-surface">12ms</span>
+</div>
+</td>
+<td class="px-xl py-lg font-label-md text-on-surface">99.99%</td>
+<td class="px-xl py-lg">
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-surface-tint h-full w-[45%]"></div>
+</div>
+</td>
+<td class="px-xl py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">settings_ethernet</button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-all group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-secondary to-error-container flex items-center justify-center text-on-primary font-bold">H2</div>
+<div>
+<p class="font-label-md text-on-surface">Horizon-Beta-02</p>
+<p class="text-[10px] text-on-surface-variant uppercase">GCP EU-West-4</p>
+</div>
+</div>
+</td>
+<td class="px-xl py-lg">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-label-md text-on-surface">42ms</span>
+</div>
+</td>
+<td class="px-xl py-lg font-label-md text-on-surface">99.94%</td>
+<td class="px-xl py-lg">
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[62%]"></div>
+</div>
+</td>
+<td class="px-xl py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">settings_ethernet</button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-all group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-tertiary-fixed-dim to-secondary flex items-center justify-center text-on-primary font-bold">H3</div>
+<div>
+<p class="font-label-md text-on-surface">Horizon-Gamma-03</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Azure AP-South-1</p>
+</div>
+</div>
+</td>
+<td class="px-xl py-lg">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-label-md text-on-surface">88ms</span>
+</div>
+</td>
+<td class="px-xl py-lg font-label-md text-on-surface">99.98%</td>
+<td class="px-xl py-lg">
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-surface-tint h-full w-[28%]"></div>
+</div>
+</td>
+<td class="px-xl py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">settings_ethernet</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Security Visualizer Section -->
+<section class="mb-3xl">
+<div class="glass-card rounded-2xl p-xl h-96 relative overflow-hidden">
+<div class="absolute top-xl left-xl z-10">
+<h3 class="font-headline-md text-on-surface">Live Protocol Traffic</h3>
+<p class="font-label-sm text-on-surface-variant">Real-time ZK-Proof verification load across global relay nodes.</p>
+</div>
+<!-- Visual Placeholder - World Map / Data Viz -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40">
+
+</div>
+<!-- Interactive Overlay Widgets -->
+<div class="absolute bottom-xl right-xl flex gap-lg">
+<div class="bg-surface/80 backdrop-blur-md p-md rounded-xl border border-white/5 flex flex-col gap-xs">
+<span class="font-label-sm text-on-surface-variant">Total Volume (24h)</span>
+<span class="font-headline-md text-primary">$4.2M</span>
+</div>
+<div class="bg-surface/80 backdrop-blur-md p-md rounded-xl border border-white/5 flex flex-col gap-xs">
+<span class="font-label-sm text-on-surface-variant">Active Relays</span>
+<span class="font-headline-md text-secondary">124</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center py-lg px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/10 mt-auto">
+<div class="flex flex-col md:flex-row items-center gap-lg mb-md md:mb-0">
+<span class="font-label-md font-bold text-surface-tint">zkRemit Protocol</span>
+<span class="text-label-sm text-on-surface-variant">© 2024 zkRemit Protocol. Built on Stellar.</span>
+</div>
+<div class="flex gap-xl">
+<a class="text-label-sm text-on-surface-variant hover:text-surface-tint transition-all" href="#">Compliance</a>
+<a class="text-label-sm text-on-surface-variant hover:text-surface-tint transition-all" href="#">Privacy Policy</a>
+<a class="text-label-sm text-on-surface-variant hover:text-surface-tint transition-all" href="#">Terms of Service</a>
+<a class="text-label-sm text-on-surface-variant hover:text-surface-tint transition-all" href="#">Protocol Status</a>
+</div>
+</footer>
+<!-- FAB for Quick Actions -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-gradient-to-tr from-surface-tint to-secondary-container text-on-primary-fixed rounded-full shadow-[0_0_20px_rgba(0,219,231,0.4)] flex items-center justify-center group hover:scale-110 transition-all z-50">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-45 transition-transform">add</span>
+</button>
+<script>
+        // Micro-interaction for Copy ID
+        document.querySelectorAll('button .material-symbols-outlined').forEach(btn => {
+            if(btn.innerText === 'content_copy') {
+                btn.parentElement.addEventListener('click', () => {
+                    const originalIcon = btn.innerText;
+                    btn.innerText = 'check';
+                    btn.classList.add('text-surface-tint');
+                    setTimeout(() => {
+                        btn.innerText = originalIcon;
+                        btn.classList.remove('text-surface-tint');
+                    }, 2000);
+                });
+            }
+        });
+
+        // Simple parallax effect for glass cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = rect.left + rect.width / 2;
+                const cardY = rect.top + rect.height / 2;
+                
+                const angleX = (window.innerHeight / 2 - e.clientY) / 80;
+                const angleY = (e.clientX - window.innerWidth / 2) / 80;
+
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            });
+        });
+
+        // Reset cards when mouse leaves
+        document.addEventListener('mouseleave', () => {
+             document.querySelectorAll('.glass-card').forEach(card => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+             });
+        });
+    </script>
+</body></html>

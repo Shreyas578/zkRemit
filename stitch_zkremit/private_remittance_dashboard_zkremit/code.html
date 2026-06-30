@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>zkRemit | Privacy-First Remittance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#002022",
+                        "surface-tint": "#00dbe7",
+                        "secondary-container": "#571bc1",
+                        "on-surface-variant": "#b9cacb",
+                        "on-tertiary-container": "#a04400",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#c4abff",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-tertiary": "#552100",
+                        "tertiary": "#fff6f3",
+                        "outline": "#849495",
+                        "inverse-surface": "#dae2fd",
+                        "surface": "#0b1326",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "surface-variant": "#2d3449",
+                        "on-background": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#dae2fd",
+                        "on-secondary": "#3c0091",
+                        "tertiary-container": "#ffd2bc",
+                        "background": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "on-primary": "#00363a",
+                        "primary-container": "#00f2ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-tertiary-fixed": "#341100",
+                        "primary": "#e1fdff",
+                        "secondary-fixed": "#e9ddff",
+                        "secondary": "#d0bcff",
+                        "on-primary-container": "#006a71",
+                        "surface-bright": "#31394d",
+                        "surface-dim": "#0b1326",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "inverse-primary": "#00696f",
+                        "surface-container": "#171f33",
+                        "surface-container-highest": "#2d3449",
+                        "outline-variant": "#3a494b",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed": "#74f5ff",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-secondary-fixed": "#23005c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "3xl": "64px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 219, 231, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 219, 231, 0.3);
+            box-shadow: 0 0 30px rgba(0, 219, 231, 0.1);
+        }
+        .cyber-gradient {
+            background: linear-gradient(135deg, #00dbe7 0%, #571bc1 100%);
+        }
+        .glow-cyan { box-shadow: 0 0 15px rgba(0, 219, 231, 0.3); }
+        .glow-violet { box-shadow: 0 0 15px rgba(87, 27, 193, 0.3); }
+        
+        @keyframes pulse-glow {
+            0% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.4; }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        
+        .progress-bar-glow {
+            background: linear-gradient(90deg, #571bc1, #00dbe7);
+            box-shadow: 0 0 10px rgba(0, 219, 231, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col overflow-x-hidden">
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none z-0">
+
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-secondary-container/10 rounded-full blur-[120px] animate-pulse-glow"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-surface-tint/5 rounded-full blur-[120px] animate-pulse-glow" style="animation-delay: 1.5s;"></div>
+</div>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 h-20 flex items-center shadow-[0_0_20px_rgba(0,219,231,0.15)]">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-[1440px] mx-auto">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-display-lg bg-gradient-to-r from-surface-tint to-secondary-container bg-clip-text text-transparent">zkRemit</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">History</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Security</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md" href="#">Network</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all duration-300">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all duration-300">account_balance_wallet</button>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-xl hover:scale-95 active:opacity-80 transition-all duration-300 shadow-[0_0_20px_rgba(0,242,255,0.3)]">
+                    Connect Wallet
+                </button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-20 h-[calc(100vh-80px)] w-64 z-40 bg-surface-container-low/40 backdrop-blur-2xl border-r border-outline-variant/20 glassmorphism-glow hidden lg:flex">
+<div class="p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-md mb-lg">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-surface-tint to-secondary-container p-[1px]">
+<div class="w-full h-full bg-surface rounded-[7px] flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-tint" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">zkRemit Protocol</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Privacy-First</p>
+</div>
+</div>
+<button class="w-full bg-surface-tint text-on-primary-fixed font-label-md text-label-md py-md px-lg rounded-xl mb-xl hover:shadow-[0_0_25px_rgba(0,219,231,0.4)] transition-all duration-300 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                New Transaction
+            </button>
+<nav class="flex flex-col">
+<a class="bg-gradient-to-r from-primary-container/20 to-transparent border-l-4 border-surface-tint text-primary-fixed-dim py-3 px-6 flex items-center gap-md translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">send</span>
+<span class="font-label-md text-label-md">Send</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-3 px-6 flex items-center gap-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-md text-label-md">Nodes</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-3 px-6 flex items-center gap-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Verification</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-lg flex flex-col gap-sm border-t border-white/5">
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-2 px-4 flex items-center gap-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary-fixed hover:bg-white/5 py-2 px-4 flex items-center gap-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 pt-32 pb-xl px-margin-mobile md:px-margin-desktop z-10">
+<div class="max-w-[1200px] mx-auto">
+<header class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Send Private Transfer</h1>
+<p class="text-on-surface-variant font-body-md">Zero-knowledge remittance secured by Noir &amp; Stellar.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left: Send Form -->
+<div class="lg:col-span-8 space-y-lg">
+<div class="glass-card p-xl rounded-2xl">
+<div class="flex items-center gap-md mb-xl">
+<div class="w-8 h-8 rounded-full bg-surface-tint/20 flex items-center justify-center text-surface-tint font-bold">1</div>
+<h3 class="font-headline-md text-headline-md">Transaction Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg mb-lg">
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Corridor Selection</label>
+<div class="relative">
+<select class="w-full bg-surface-container-high border border-outline-variant/30 rounded-xl px-md py-lg appearance-none focus:ring-2 focus:ring-surface-tint outline-none transition-all text-on-surface">
+<option>India (INR) → Philippines (PHP)</option>
+<option selected="">Mexico (MXN) → United States (USD)</option>
+<option>Brazil (BRL) → Nigeria (NGN)</option>
+<option>UK (GBP) → India (INR)</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Amount (USDC)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border border-outline-variant/30 rounded-xl px-md py-lg focus:ring-2 focus:ring-surface-tint outline-none transition-all text-on-surface" placeholder="0.00" type="number"/>
+<div class="absolute right-md top-1/2 -translate-y-1/2 flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-surface-tint" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+<span class="font-label-md text-label-md">USDC</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-sm mb-xl">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Recipient Stellar Address</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border border-outline-variant/30 rounded-xl px-md py-lg focus:ring-2 focus:ring-surface-tint outline-none transition-all text-on-surface font-mono" placeholder="G..." type="text"/>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant">contact_page</span>
+</div>
+</div>
+<button class="w-full cyber-gradient text-white font-headline-md text-headline-md py-lg rounded-2xl hover:scale-[0.98] transition-transform shadow-[0_0_40px_rgba(87,27,193,0.3)]">
+                            Initiate ZK-Remit
+                        </button>
+</div>
+<!-- ZK Status Area -->
+<div class="glass-card p-xl rounded-2xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-surface-tint"></div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-surface-tint flex items-center gap-sm">
+<span class="material-symbols-outlined">analytics</span>
+                                    ZK-Proof Generation
+                                </h3>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-xs">Circuit: Noir Witness Engine v4.2</p>
+</div>
+<div class="px-md py-xs rounded-full bg-surface-tint/10 text-surface-tint font-label-md text-label-md border border-surface-tint/20 animate-pulse">
+                                Processing...
+                            </div>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Noir Witness Logic Execution</span>
+<span class="text-surface-tint">82%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full progress-bar-glow rounded-full transition-all duration-500" style="width: 82%"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md mt-lg">
+<div class="bg-surface-container/40 p-md rounded-xl border border-white/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Constraints</p>
+<p class="font-headline-md text-headline-md text-on-surface">142k</p>
+</div>
+<div class="bg-surface-container/40 p-md rounded-xl border border-white/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Time</p>
+<p class="font-headline-md text-headline-md text-on-surface">1.2s</p>
+</div>
+<div class="bg-surface-container/40 p-md rounded-xl border border-white/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Memory</p>
+<p class="font-headline-md text-headline-md text-on-surface">450mb</p>
+</div>
+<div class="bg-surface-container/40 p-md rounded-xl border border-white/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Privacy</p>
+<p class="font-headline-md text-headline-md text-surface-tint">Ultra</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: History & Info -->
+<div class="lg:col-span-4 space-y-lg">
+<!-- History -->
+<div class="glass-card p-xl rounded-2xl">
+<h3 class="font-headline-md text-headline-md mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined">history</span>
+                            Recent Private History
+                        </h3>
+<div class="space-y-md">
+<!-- Entry 1 -->
+<div class="group flex items-center justify-between p-md bg-surface-container/40 rounded-xl border border-white/5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary text-[18px]">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Mexico → USA</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">2 hours ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-secondary-fixed-dim">[SHIELDED]</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Tx: 0x4a2...f11</p>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="group flex items-center justify-between p-md bg-surface-container/40 rounded-xl border border-white/5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-tint/20 flex items-center justify-center text-surface-tint text-[18px]">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">India → PH</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Yesterday</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-surface-tint">[SHIELDED]</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Tx: 0x9b5...e22</p>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="group flex items-center justify-between p-md bg-surface-container/40 rounded-xl border border-white/5 hover:bg-surface-container/60 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary text-[18px]">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">UK → India</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">3 days ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-secondary-fixed-dim">[SHIELDED]</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Tx: 0x1f3...c90</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg text-on-surface-variant hover:text-surface-tint font-label-sm text-label-sm underline transition-colors">View All Transactions</button>
+</div>
+<!-- Security Alert Card -->
+<div class="bg-gradient-to-br from-secondary-container/30 to-surface-container-high/60 p-xl rounded-2xl border border-secondary-container/30 backdrop-blur-md">
+<span class="material-symbols-outlined text-secondary text-3xl mb-md">verified</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-sm">Enhanced Security</h4>
+<p class="text-on-surface-variant font-body-md mb-lg">Your transaction is encrypted using Noir circuits before it hits the Stellar ledger. No one, not even zkRemit, can see the sender, recipient, or amount.</p>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-label-sm text-label-sm text-surface-tint">Stellar Network Secured</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center py-lg px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/10 z-10 mt-auto">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 zkRemit Protocol. Built on Stellar.</p>
+<div class="flex gap-lg mt-md md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-tint transition-colors" href="#">Compliance</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-tint transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-tint transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-tint transition-colors" href="#">Protocol Status</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for ZK progress
+        let progress = 82;
+        const progressBar = document.querySelector('.progress-bar-glow');
+        const progressText = progressBar.parentElement.previousElementSibling.querySelector('span:last-child');
+        
+        setInterval(() => {
+            if (progress < 100) {
+                progress += Math.random() * 0.5;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = `${progress}%`;
+                progressText.innerText = `${Math.floor(progress)}%`;
+            } else {
+                setTimeout(() => progress = 0, 5000); // Reset for visual loop
+            }
+        }, 100);
+
+        // Hover tilt effect for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+</body></html>
