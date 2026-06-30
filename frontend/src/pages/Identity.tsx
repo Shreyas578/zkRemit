@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { initKycTree, getKycRoot, getMerkleProof, KYC_LEAVES_COUNT, KYC_TREE_DEPTH } from '../kycTree';
-import { Barretenberg, Fr } from '@aztec/bb.js';
+import { initKycTree, getKycRoot, getMerkleProof, KYC_LEAVES_COUNT, KYC_TREE_DEPTH,
+         customHash1, customHash2 } from '../kycTree';
 import { Noir } from '@noir-lang/noir_js';
 import Groq from 'groq-sdk';
 
@@ -11,10 +11,6 @@ const MOCK_IDENTITIES = [
 ];
 const LEAF_INDEX = 0;
 const BN254_MOD = 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001n;
-
-function bytesToHex(b: Uint8Array) {
-  return Array.from(b).map(x => x.toString(16).padStart(2, '0')).join('');
-}
 
 // Circuit steps shown in the animated workflow
 const CIRCUIT_STEPS = [
@@ -55,15 +51,13 @@ export default function Identity() {
         if (cancelled) return;
         const rootBytes = getKycRoot();
         const pathBytes = getMerkleProof(LEAF_INDEX);
-        const api = await Barretenberg.new({ threads: 1 });
-        let leafVal = '';
-        try {
-          const r = await api.pedersenHash([new Fr(BigInt(LEAF_INDEX))], 0);
-          leafVal = r.toString();
-        } finally { await api.destroy(); }
-        setLeafHash(leafVal);
-        setMerkleRoot('0x' + bytesToHex(rootBytes));
-        setMerkleProof(pathBytes.map(b => '0x' + bytesToHex(b)));
+        // leaf hash = custom_hash_1(LEAF_INDEX) — exact same as circuit
+        const leafVal = customHash1(BigInt(LEAF_INDEX));
+        const leafHex = '0x' + leafVal.toString(16).padStart(64, '0');
+        const toHex = (b: Uint8Array) => '0x' + Array.from(b).map(x => x.toString(16).padStart(2,'0')).join('');
+        setLeafHash(leafHex);
+        setMerkleRoot(toHex(rootBytes));
+        setMerkleProof(pathBytes.map(toHex));
         setTreeReady(true);
       } catch (e) { console.error('KYC tree init failed:', e); }
     })();
@@ -134,7 +128,7 @@ Explain in 3 concise sentences: what was verified, why it matters for privacy-pr
 
       const completion = await groq.chat.completions.create({
         messages: [{ role: 'user', content: prompt }],
-        model: 'llama3-8b-8192',
+        model: 'llama-3.1-8b-instant',
         max_tokens: 200,
         temperature: 0.3,
       });
@@ -162,28 +156,27 @@ Explain in 3 concise sentences: what was verified, why it matters for privacy-pr
       const circuit = await res.json();
 
       // Step 1 — compute Merkle path
-      await advanceStep(1, 'Computing Pedersen Merkle path for leaf 0...', 800);
+      await advanceStep(1, 'Computing circuit-native Merkle path for leaf 0...', 800);
       const rootBytes = getKycRoot();
       const pathBytes = getMerkleProof(LEAF_INDEX);
-      const kyc_root = '0x' + bytesToHex(rootBytes);
-      const kyc_merkle_path = pathBytes.map(b => '0x' + bytesToHex(b));
+      const toHex = (b: Uint8Array) => '0x' + Array.from(b).map(x => x.toString(16).padStart(2,'0')).join('');
+      const kyc_root = toHex(rootBytes);
+      const kyc_merkle_path = pathBytes.map(toHex);
 
-      // Step 2 — compute nullifier
-      await advanceStep(2, 'Computing nullifier_hash = pedersen_hash(secret, leaf_idx)...', 900);
+      // Step 2 — compute nullifier using circuit's custom_hash_2
+      await advanceStep(2, 'Computing nullifier_hash = custom_hash_2(secret, leaf_idx)...', 900);
       const demoSecret = 12345678901234567890n % BN254_MOD;
       const demoAmount = 500n;
-      const api = await Barretenberg.new({ threads: 1 });
-      let nullifier_hash: string, amount_commitment: string;
-      try {
-        nullifier_hash  = (await api.pedersenHash([new Fr(demoSecret), new Fr(BigInt(LEAF_INDEX))], 0)).toString();
-        amount_commitment = (await api.pedersenHash([new Fr(demoAmount), new Fr(demoSecret)], 0)).toString();
-      } finally { await api.destroy(); }
+      const nhVal  = customHash2(demoSecret, BigInt(LEAF_INDEX));
+      const acVal  = customHash2(demoAmount, demoSecret);
+      const nullifier_hash    = '0x' + nhVal.toString(16).padStart(64, '0');
+      const amount_commitment = '0x' + acVal.toString(16).padStart(64, '0');
 
       // Step 3 — range check
       await advanceStep(3, 'Validating amount ∈ [100, 10000] (corridor 1)...', 600);
 
       // Step 4 — amount commitment
-      await advanceStep(4, 'Computing amount_commitment = pedersen_hash(amount, secret)...', 800);
+      await advanceStep(4, 'Computing amount_commitment = custom_hash_2(amount, secret)...', 800);
 
       // Step 5 — run Noir witness execution
       await advanceStep(5, 'Executing Noir circuit — satisfying all constraints...', 400);

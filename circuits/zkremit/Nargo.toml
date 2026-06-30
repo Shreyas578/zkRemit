@@ -2,6 +2,6 @@
 name = "zkremit"
 type = "bin"
 authors = ["zkRemit Protocol"]
-compiler_version = ">=1.0.0"
+compiler_version = ">=0.36.0"
 
 [dependencies]

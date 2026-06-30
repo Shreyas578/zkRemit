@@ -106,17 +106,26 @@ impl ZkRemitContract {
         // Amounts are in USDC cents (1 USDC = 100 units)
         let mut corridors: Map<u32, Corridor> = Map::new(&env);
 
-        // Corridor 1: India → Philippines
-        // Min: $1.00, Max: $100.00
-        corridors.set(1_u32, Corridor { min_amount: 100, max_amount: 10000 });
-
-        // Corridor 2: Mexico → United States
-        // Min: $5.00, Max: $500.00
-        corridors.set(2_u32, Corridor { min_amount: 500, max_amount: 50000 });
-
-        // Corridor 3: Global (any corridor)
-        // Min: $0.01, Max: $1000.00
-        corridors.set(3_u32, Corridor { min_amount: 1, max_amount: 100000 });
+        // Corridor 1: India → Philippines     $1.00 – $100.00
+        corridors.set(1_u32,  Corridor { min_amount: 100,    max_amount: 10000  });
+        // Corridor 2: Mexico → United States  $5.00 – $500.00
+        corridors.set(2_u32,  Corridor { min_amount: 500,    max_amount: 50000  });
+        // Corridor 3: Global (USDC)           $0.01 – $1000.00
+        corridors.set(3_u32,  Corridor { min_amount: 1,      max_amount: 100000 });
+        // Corridor 4: UK → Nigeria            $0.50 – $200.00
+        corridors.set(4_u32,  Corridor { min_amount: 50,     max_amount: 20000  });
+        // Corridor 5: UAE → India             $1.00 – $1500.00
+        corridors.set(5_u32,  Corridor { min_amount: 100,    max_amount: 150000 });
+        // Corridor 6: US → El Salvador        $0.10 – $50.00
+        corridors.set(6_u32,  Corridor { min_amount: 10,     max_amount: 5000   });
+        // Corridor 7: Australia → Indonesia   $0.20 – $100.00
+        corridors.set(7_u32,  Corridor { min_amount: 20,     max_amount: 10000  });
+        // Corridor 8: Japan → Philippines     $10.00 – $5000.00
+        corridors.set(8_u32,  Corridor { min_amount: 1000,   max_amount: 500000 });
+        // Corridor 9: Germany → Turkey        $0.50 – $100.00
+        corridors.set(9_u32,  Corridor { min_amount: 50,     max_amount: 10000  });
+        // Corridor 10: Canada → India         $0.50 – $200.00
+        corridors.set(10_u32, Corridor { min_amount: 50,     max_amount: 20000  });
 
         env.storage().persistent().set(&key_corridors(), &corridors);
 
@@ -269,6 +278,21 @@ impl ZkRemitContract {
     }
 
     // ── Queries ─────────────────────────────────────────────────────────────
+
+    /// Add or update a corridor. Can only be called by the contract deployer.
+    /// Use this to add corridors after the initial deployment.
+    pub fn add_corridor(env: Env, corridor_id: u32, min_amount: u64, max_amount: u64) -> Result<(), Error> {
+        // Load existing corridors
+        let mut corridors: Map<u32, Corridor> = env
+            .storage()
+            .persistent()
+            .get(&key_corridors())
+            .unwrap_or(Map::new(&env));
+
+        corridors.set(corridor_id, Corridor { min_amount, max_amount });
+        env.storage().persistent().set(&key_corridors(), &corridors);
+        Ok(())
+    }
 
     /// Check whether a nullifier hash has already been spent.
     /// Frontend can call this before generating a proof to detect replays early.

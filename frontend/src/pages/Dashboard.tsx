@@ -13,17 +13,20 @@ interface TransactionRecord {
   time: string;
 }
 
+// Corridors registered in the deployed Soroban contract.
+// Corridors 4-10 require calling add_corridor on the contract first.
+// Run: node scripts/register_corridors.mjs to add them.
 const CORRIDORS = [
-  { id: '1', label: 'India (INR) → Philippines (PHP)', min: 100n, max: 10000n },
-  { id: '2', label: 'Mexico (MXN) → United States (USD)', min: 500n, max: 50000n },
-  { id: '3', label: 'Global (USDC) → Global (USDC)', min: 1n, max: 100000n },
-  { id: '4', label: 'UK (GBP) → Nigeria (NGN)', min: 50n, max: 20000n },
-  { id: '5', label: 'UAE (AED) → India (INR)', min: 100n, max: 150000n },
-  { id: '6', label: 'US (USD) → El Salvador (USDC)', min: 10n, max: 5000n },
-  { id: '7', label: 'Australia (AUD) → Indonesia (IDR)', min: 20n, max: 10000n },
-  { id: '8', label: 'Japan (JPY) → Philippines (PHP)', min: 1000n, max: 500000n },
-  { id: '9', label: 'Germany (EUR) → Turkey (TRY)', min: 50n, max: 10000n },
-  { id: '10', label: 'Canada (CAD) → India (INR)', min: 50n, max: 20000n },
+  { id: '1',  label: 'India (INR) → Philippines (PHP)',   min: 100n,   max: 10000n,  active: true  },
+  { id: '2',  label: 'Mexico (MXN) → United States (USD)', min: 500n,  max: 50000n,  active: true  },
+  { id: '3',  label: 'Global (USDC) → Global (USDC)',     min: 1n,     max: 100000n, active: true  },
+  { id: '4',  label: 'UK (GBP) → Nigeria (NGN)',          min: 50n,    max: 20000n,  active: false },
+  { id: '5',  label: 'UAE (AED) → India (INR)',           min: 100n,   max: 150000n, active: false },
+  { id: '6',  label: 'US (USD) → El Salvador (USDC)',     min: 10n,    max: 5000n,   active: false },
+  { id: '7',  label: 'Australia (AUD) → Indonesia (IDR)', min: 20n,    max: 10000n,  active: false },
+  { id: '8',  label: 'Japan (JPY) → Philippines (PHP)',   min: 1000n,  max: 500000n, active: false },
+  { id: '9',  label: 'Germany (EUR) → Turkey (TRY)',      min: 50n,    max: 10000n,  active: false },
+  { id: '10', label: 'Canada (CAD) → India (INR)',        min: 50n,    max: 20000n,  active: false },
 ];
 
 export default function Dashboard() {
@@ -41,9 +44,11 @@ export default function Dashboard() {
   const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
-    // Clear any stale cached data on load
-    localStorage.removeItem('zkRemit_history');
-    setHistory([]);
+    // Load saved history from localStorage on mount
+    const saved = localStorage.getItem('zkRemit_history');
+    if (saved) {
+      try { setHistory(JSON.parse(saved)); } catch { /* ignore corrupt data */ }
+    }
   }, []);
 
   const saveToHistory = (hash: string, corridorId: string) => {
@@ -198,7 +203,9 @@ export default function Dashboard() {
                       onChange={(e) => setCorridor(e.target.value)}
                     >
                       {CORRIDORS.map(c => (
-                        <option key={c.id} value={c.id}>{c.label}</option>
+                        <option key={c.id} value={c.id} disabled={!c.active}>
+                          {c.label}{!c.active ? ' (coming soon)' : ''}
+                        </option>
                       ))}
                     </select>
                     <span className="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
