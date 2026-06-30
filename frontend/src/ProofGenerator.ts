@@ -2,6 +2,7 @@ import { getKycRoot, getMerkleProof, initKycTree } from './kycTree';
 import { Noir } from '@noir-lang/noir_js';
 import { UltraHonkBackend } from '@noir-lang/backend_barretenberg';
 import { Barretenberg, Fr } from '@aztec/bb.js';
+import { gzipSync } from 'fflate';
 
 interface ProofInputs {
   amount: bigint;
@@ -79,8 +80,8 @@ export async function generateProof(inputs: ProofInputs): Promise<{
 
   console.log("Initializing Noir and UltraHonkBackend...");
   const noir = new Noir(circuit);
-  // Using threads: 1 avoids SharedArrayBuffer cross-origin isolation issues if Vite headers aren't enough
-  const backend = new UltraHonkBackend(circuit.bytecode, { threads: 1 });
+  // Pass the full circuit object — UltraHonkBackend reads .bytecode internally
+  const backend = new UltraHonkBackend(circuit, { threads: 1 });
 
   const parsedInputs = {
     amount: bigintToHex(inputs.amount),
@@ -108,10 +109,14 @@ export async function generateProof(inputs: ProofInputs): Promise<{
   console.log("Generating UltraHonk proof (this may take a few seconds)...");
   let proofData;
   try {
-      proofData = await backend.generateProof(witness);
+    // noir.execute() returns a witness compressed with ACVM's compressWitnessStack (msgpack/bincode).
+    // UltraHonkBackend.generateProof() calls gunzip() internally expecting gzip format.
+    // Wrap the witness in gzip so the backend can decompress it correctly.
+    const gzippedWitness = gzipSync(witness);
+    proofData = await backend.generateProof(gzippedWitness);
   } catch (e: any) {
-      console.error("Proving failed:", e.message);
-      throw new Error(`Proof generation failed: ${e.message}`);
+    console.error("Proving failed:", e.message);
+    throw new Error(`Proof generation failed: ${e.message}`);
   }
 
   // The contract expects EXACTLY a 192-byte array combining all the required public inputs in a specific order:

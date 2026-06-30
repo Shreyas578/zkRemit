@@ -83,13 +83,16 @@ export default function Dashboard() {
       const corridorMin = selectedCorridor.min;
       const corridorMax = selectedCorridor.max;
 
-      // Generate a random nullifier secret
+      // Generate a random nullifier secret within the BN254 scalar field.
+      // The field modulus is ~254 bits, so we reduce mod it to guarantee validity.
+      const BN254_FR_MODULUS = 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001n;
       const randomBytes = new Uint8Array(32);
       crypto.getRandomValues(randomBytes);
       let nullifierSecret = 0n;
       for (let i = 0; i < 32; i++) {
         nullifierSecret = (nullifierSecret << 8n) | BigInt(randomBytes[i]);
       }
+      nullifierSecret = nullifierSecret % BN254_FR_MODULUS;
 
       // We use leaf index 0 for the demo sender
       const leafIndex = 0;
